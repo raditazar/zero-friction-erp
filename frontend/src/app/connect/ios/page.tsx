@@ -15,7 +15,7 @@ export default function ConnectIOSPage() {
             <CopyUrl url={captureUrl} />
           </ConnectStep>
           <ConnectStep title="2. Pasang pintasan">
-            <p className="text-xs text-ink-soft">Saat aplikasi Pintasan meminta URL, tempel tautan dari langkah 1.</p>
+            <p className="text-xs text-ink-soft">Saat aplikasi Pintasan meminta “Token API”, tempel tautan dari langkah 1.</p>
             <a href={IOS_SHORTCUT_INSTALL_URL} className="btn-primary flex items-center justify-center gap-2">
               <Download className="size-4" aria-hidden="true" />
               Pasang pintasan
