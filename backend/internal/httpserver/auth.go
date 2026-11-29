@@ -481,7 +481,24 @@ func bearerToken(r *http.Request) string {
 	if !strings.HasPrefix(header, prefix) {
 		return ""
 	}
-	return strings.TrimSpace(strings.TrimPrefix(header, prefix))
+	return tokenFromPastedValue(strings.TrimSpace(strings.TrimPrefix(header, prefix)))
+}
+
+// tokenFromPastedValue accepts the full capture URL where a bare token is expected.
+// The iOS Shortcut asks for "Token API" at install time, while the dashboard hands out
+// one URL with ?token=... embedded, so people paste the URL into the Authorization header.
+func tokenFromPastedValue(value string) string {
+	if strings.HasPrefix(value, "zfe_") || !strings.Contains(value, "token=") {
+		return value
+	}
+	parsed, err := url.Parse(value)
+	if err != nil {
+		return value
+	}
+	if token := strings.TrimSpace(parsed.Query().Get("token")); token != "" {
+		return token
+	}
+	return value
 }
 
 func hashSecret(secret string) string {
