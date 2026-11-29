@@ -41,3 +41,20 @@ func TestWebhookTokenAllows(t *testing.T) {
 		}
 	}
 }
+
+func TestBearerTokenAcceptsPastedURL(t *testing.T) {
+	cases := map[string]string{
+		"Bearer zfe_api_abc": "zfe_api_abc",
+		"Bearer https://satset-erp.vercel.app/api/backend/ai/extract-transaction?token=zfe_api_abc": "zfe_api_abc",
+		"Bearer  https://setset-api.vercel.app/ai/extract-transaction?token=zfe_wh_xyz ":           "zfe_wh_xyz",
+		"Bearer https://example.com/no-token": "https://example.com/no-token",
+		"Basic zfe_api_abc":                   "",
+	}
+	for header, want := range cases {
+		r, _ := http.NewRequest(http.MethodPost, "/ai/extract-transaction", nil)
+		r.Header.Set("Authorization", header)
+		if got := bearerToken(r); got != want {
+			t.Errorf("%q: got %q, want %q", header, got, want)
+		}
+	}
+}
