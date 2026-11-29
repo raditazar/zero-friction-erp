@@ -225,7 +225,7 @@ export function IOSShortcutGuideCard({
       const res = await fetch(targetUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: "Ping test dari web dashboard satset ERP" }),
+        body: JSON.stringify({ ping: true }),
       });
 
       if (res.ok) {

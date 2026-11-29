@@ -22,6 +22,8 @@ type aiTransactionPayload struct {
 	Merchant    string `json:"merchant"`
 	Note        string `json:"note"`
 	Amount      any    `json:"amount"`
+	// Ping checks the URL and token only: no Gemini call, no draft.
+	Ping bool `json:"ping"`
 }
 
 func (s *Server) registerAIAndAnalytics(mux *http.ServeMux) {
@@ -39,6 +41,10 @@ func (s *Server) registerAIAndAnalytics(mux *http.ServeMux) {
 func (s *Server) handleAIExtractTransaction(w http.ResponseWriter, r *http.Request) {
 	var payload aiTransactionPayload
 	if !decodeBodyLimit(w, r, &payload, maxImageBodyBytes) {
+		return
+	}
+	if payload.Ping {
+		writeJSON(w, http.StatusOK, map[string]any{"status": "ok", "ping": true})
 		return
 	}
 	if s.db == nil {
